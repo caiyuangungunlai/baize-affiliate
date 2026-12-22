@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>BAIZE 出海联盟系统｜opc|白泽</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:#faf7f0;color:#2b2620;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+header{text-align:center;padding:28px 0 10px}h1{font-size:26px;margin:0 0 6px;color:#3a3226}
+.slogan{color:#a07d2c;letter-spacing:2px;font-size:14px}.sub{color:#6b6257}
+.card{background:#fff;border:1px solid #e8dfc9;border-radius:14px;padding:18px;margin:16px 0;box-shadow:0 2px 10px rgba(160,125,44,.08)}
+label{display:block;font-size:14px;color:#6b6257;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ddd2b8;border-radius:9px;font-size:16px;background:#fffdf8}
+button{background:#b8912f;color:#fff;border:0;border-radius:9px;padding:12px 20px;font-size:16px;cursor:pointer;margin:14px 8px 0 0}
+button.ghost{background:#fff;color:#8a6d1f;border:1px solid #cbb26a}
+pre{background:#f7f2e4;border:1px solid #e8dfc9;border-radius:10px;padding:14px;white-space:pre-wrap;word-break:break-word;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #eee3c8;padding:8px;text-align:left}
+.price{display:flex;gap:10px;flex-wrap:wrap}.price div{flex:1;min-width:140px;background:#fffdf8;border:1px solid #e8dfc9;border-radius:10px;padding:12px;text-align:center}
+.big{font-size:22px;color:#8a6d1f;font-weight:700}a{color:#8a6d1f}.note{font-size:13px;color:#8a8172}
+.score{font-size:34px;font-weight:800;color:#8a6d1f}
+</style></head>
+<body><div class="wrap"><header><h1>BAIZE 出海联盟系统</h1><div class="slogan">借AI之翼，立财富之基，守修行之魂</div><p class="sub">输入条件，测算联盟佣金并生成收款先行清单与30天计划。</p></header>
+
+<div class="card"><h3>① 输入你的条件</h3>
+<label>想做的方向</label><input id="niche" placeholder="例：AI工具 / 出海软件 / 课程">
+<label>每月能带来的访问量</label><input id="traffic" type="number" placeholder="5000">
+<label>转化率 %</label><input id="conv" type="number" placeholder="2">
+<label>客单价（元）</label><input id="price" type="number" placeholder="299">
+<label>佣金率 %</label><input id="comm" type="number" placeholder="30">
+<label>分成类型</label><select id="kind"><option>持续分成（订阅类）</option><option>一次性分成</option></select>
+<button onclick="run()">测算+出计划</button></div>
+<div class="card" id="out" style="display:none"><h3>② 结果</h3><pre id="res"></pre>
+<button class="ghost" onclick="cp('res')">复制计划</button><button class="ghost" onclick="dl('联盟计划.txt','res')">下载</button></div>
+<script>
+function run(){var ni=v('niche')||'你的方向',t=n('traffic',5000),cv=n('conv',2)/100,pr=n('price',299),cm=n('comm',30)/100,kind=v('kind');
+var orders=t*cv,monthly=orders*pr*cm;
+var lines=['方向：'+ni+'（'+kind+'）','假设测算（非收入承诺）：月访问 '+t+' × 转化 '+(cv*100)+'% ≈ '+orders.toFixed(0)+' 单','月佣金 ≈ '+monthly.toFixed(0)+' 元；年化 ≈ '+(monthly*12).toFixed(0)+' 元','',
+'收款先行清单（动手前逐项确认）：','□ 联盟平台是否接受你所在地区注册','□ 收款方式（银行/PayPal/其他）是否能到账、最低提现额','□ 佣金结算周期与税费','□ 链接披露要求（页面须标注联盟链接）','',
+'选品原则：持续分成优先 > 一次性；自己真用过再推；内容选品（教程/对比/清单）承接搜索。',
+'30天计划：第1周定方向+开账号确认收款；第2周出3篇内容；第3周上联盟链接+披露；第4周看数据，砍掉零转化、加码有转化的。'];
+document.getElementById('out').style.display='block';document.getElementById('res').innerText=lines.join('\n');}
+</script>
+<div class="card"><h3>价格与入口</h3><div class="price">
+<div><div class="big">免费</div>本页工具直接用</div>
+<div><div class="big">¥99</div>工作流包档<br><a href="https://afdian.com/a/opcbaize">爱发电购买</a></div>
+<div><div class="big">¥499</div>一对一诊断<br><a href="https://afdian.com/a/opcbaize">爱发电预约</a></div>
+</div><p class="note">只需付 1 个月，平台不自动续费。不承诺收入/排名/引用/订单。机器人：<a href="https://t.me/BaizeGlobalIndexBot">@BaizeGlobalIndexBot</a></p></div>
+<script>
+function cp(id){var t=document.getElementById(id);navigator.clipboard.writeText(t.innerText||t.value).then(function(){alert('已复制')})}
+function dl(name,id){var t=document.getElementById(id).innerText;var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download=name;a.click()}
+function v(id){return document.getElementById(id).value.trim()}
+function n(id,d){var x=parseFloat(v(id));return isNaN(x)?d:x}
+</script>
+</div></body></html>
